@@ -13,6 +13,16 @@ SheraBoard 是一款 Windows 本地剪贴板历史工具。复制过的文字、
 - 单文件版：`SheraBoard-*-win-x64-standalone.exe`，内置 .NET 运行时，下载后直接运行。
 - 小体积版：`SheraBoard-*-win-x64-framework-dependent.zip`，需要先安装 [.NET 8 Windows Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)。
 
+### 校验下载包（可选）
+
+如果该版本提供 `SHA256SUMS.txt`，可以在运行程序前核对下载文件。在下载目录打开 PowerShell，把下面的文件名替换为实际下载的文件名：
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\你的发布包文件名.zip"
+```
+
+把输出的 `Hash` 和同版本 `SHA256SUMS.txt` 中**同名文件**的值比较。若不同，先不要运行，回到该版本的 Releases 页面重新下载。单文件 `.exe` 也可用同一方法校验。
+
 ## 能做什么
 
 - 自动记录文字、富文本、图片、文件/文件夹复制列表。
@@ -22,7 +32,7 @@ SheraBoard 是一款 Windows 本地剪贴板历史工具。复制过的文字、
 - 鼠标悬停即可预览完整文字、文件列表和图片内容。
 - 支持固定常用记录，双击或右键恢复到系统剪贴板。
 - 支持开机启动、复制后隐藏窗口、忽略指定进程、容量上限和本机数据位置设置。
-- 数据默认保存在本机，并使用 Windows 用户级加密保护。
+- 历史记录默认保存在本机。剪贴板载荷使用 Windows 用户级加密；用于搜索和展示的预览文字和元数据保存在本地 SQLite 中，详见[数据存储说明](docs/DATA_STORAGE.md)。
 
 ## 界面预览
 
@@ -65,6 +75,14 @@ SheraBoard 是一款 Windows 本地剪贴板历史工具。复制过的文字、
 ```
 
 更多使用细节见 [docs/USAGE.md](docs/USAGE.md)，数据路径和开机启动规则见 [docs/DATA_STORAGE.md](docs/DATA_STORAGE.md)。
+
+### 第一次运行：验证能否找回一条记录
+
+1. 确认系统托盘里有 SheraBoard 图标，再从记事本复制一段无敏感信息的测试文字。
+2. 按 `Win+V` 打开历史列表，搜索刚复制的文字并双击该记录。
+3. 回到记事本按 `Ctrl+V`，确认粘贴的是刚才的文字。
+
+若 `Win+V` 没打开 SheraBoard，先从托盘打开主窗口，再尝试设置里显示的备用快捷键。若能打开但看不到新记录，检查是否暂停了捕获、是否设置了类型或来源筛选，以及复制文字的应用是否在忽略列表里。
 
 ## 开发
 
